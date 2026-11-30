@@ -58,14 +58,35 @@ void addVehicle(Vehicle* vehicles[], int& vehicleCount)
 
 }
 
+void displayAllVehicles(Vehicle* vehicles[], int& vehicleCount)
+{
+    cout << setw(15) << "ID" << setw(15) << "Brand" << setw(15) << "Daily Rate" << setw(15) 
+    << "Status" << endl;
 
+    for (int i=0; i < vehicleCount; i++)
+    {
+        cout << setw(15) << vehicles[i]->getVehicleID() << endl;
+        vehicles[i]->displayVehicle();
+    }
+}
+
+
+int searchVehicle(Vehicle* vehicles[], int& vehicleCount, int vehicleFound)
+{
+    for (int i = 0; i < vehicleCount; i++)
+    {
+        if (vehicles[i]->getVehicleID() == vehicleFound)
+        return i;
+    }
+
+    return -1;
+}
 
 
 int main ()
 {
     Vehicle* vehicles[10] = { nullptr };
     int vehicleCount = 0;
-
 
 
 }
