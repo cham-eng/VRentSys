@@ -1,29 +1,30 @@
-#include <iostream>
-#include <string>
+#ifndef VEHICLE_H
+#define VEHICLE_H
 
+#include <string>
 using namespace std;
 
 class Vehicle {
-    
-    private :
-    
-    int vehicleID;
-    string brand;
-    double dailyRate;
-    bool available;
+private :
+    int vehicleID ;
+    string brand ;
+    double dailyRate ;
+    bool available ;
 
-    public :
+public :
+    Vehicle () ;
+    Vehicle ( int id , string b , double rate );
 
-    Vehicle ();
-    Vehicle (int id, string b, double rate);
+    void displayVehicle () ;
+    int getVehicleID () ;
+    bool isAvailable () ;
 
-    void displayVehicle();
-    int getVehicleID();
-    bool isAvailable();
+    void rentVehicle () ;
+    void returnVehicle () ;
 
-    void rentVehicle();
-    void returnVehicule();
-
-    double calculateCost(int days);
+    double calculateCost ( int days );
     double calculateCost(int days, double discountPercent);
+
 };
+
+#endif

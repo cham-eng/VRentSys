@@ -1,64 +1,58 @@
 #include "Vehicle.h"
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
-class Vehicle {
+// Parameterized constructor initializing all 4 private attributes
+Vehicle::Vehicle(){
+    vehicleID = 0;
+    brand = "";
+    dailyRate = 0.0;
+    available = true;
+}
+
+
+// Using the Vehicle:: because the class was already made inside the header
+Vehicle::Vehicle(int id, string b, double rate){
+    vehicleID = id;
+    brand= b;
+    dailyRate = rate;
+    available = true;
+
+    }
     
-    private :
-    
-    int vehicleID;
-    string brand;
-    double dailyRate;
-    bool available;
 
-    public :
-
-    Vehicle ()
+ // need to use the Vehicle:: for every function too
+    void Vehicle::displayVehicle()
     {
-        vehiculeID = 0;
-        brand = "";
-        dailyRates = 0;
-        available = true;
+        cout << setw(15)  << vehicleID << setw(15) << brand << setw(15) << "$" << dailyRate << setw(15) << (available ? "Available" : "Rented") << endl;
     }
 
-    Vehicle (int id, string b, double rate)
-    {
-        vehiculeID = id;
-        brand = b;
-        dailyRate = rate;
-    }
-
-    void displayVehicle()
-    {
-        cout << vehicleID << endl << brand << endl << "$" << dailyRate << endl << (available ? "Available" : "Rented") << endl;
-    }
-
-    int getVehicleID()
+    int Vehicle::getVehicleID()
     {
         return vehicleID;
     }
 
-    bool isAvailable();
+    bool Vehicle::isAvailable()
     {
         return available;
     }
 
-    void rentVehicle()
+    void Vehicle::rentVehicle()
     {
         available = false;
     }
-    void returnVehicule()
+    void Vehicle::returnVehicle()
     {
         available = true;
     }
 
-    double calculateCost(int days);
+    double Vehicle::calculateCost(int days)
     {
         return days * dailyRate;
     }
-    double calculateCost(int days, double discountPercent)
+    double Vehicle::calculateCost(int days, double discountPercent)
     {
         return days * dailyRate * (1 - discountPercent / 100);
     }
-};
