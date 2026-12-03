@@ -108,11 +108,25 @@ void rentVehicle(Vehicle* vehicles[], int vehicleCount) {
         cin >> days;
     }
 
-    vehicles[index]->rentVehicle();
+    char applyDiscount;
+    cout << "Apply a discount? (y/n): ";
+    cin >> applyDiscount;
 
-    double totalCost = (days >= 7)
-        ? vehicles[index]->calculateCost(days, 10.0)
-        : vehicles[index]->calculateCost(days);
+    double totalCost = 0.0;
+    if (applyDiscount == 'y' || applyDiscount == 'Y') {
+        double discountPercent;
+        cout << "Enter discount percentage (0-100): ";
+        cin >> discountPercent;
+        while (discountPercent < 0 || discountPercent > 100) {
+            cout << "Discount must be between 0 and 100. Try again: ";
+            cin >> discountPercent;
+        }
+        totalCost = vehicles[index]->calculateCost(days, discountPercent);
+    } else {
+        totalCost = vehicles[index]->calculateCost(days);
+    }
+
+    vehicles[index]->rentVehicle();
 
     cout << fixed << setprecision(2);
     cout << "Vehicle rented! Total estimated cost: $" << totalCost << endl;
