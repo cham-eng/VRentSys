@@ -73,7 +73,7 @@ void addVehicle(Vehicle* vehicles[], int& vehicleCount)
 
 void displayAllVehicles(Vehicle* vehicles[], int& vehicleCount)
 {
-    cout << setw(15) << "ID" << setw(15) << "Brand" << setw(15) << "Daily Rate" << setw(15) 
+    cout << left << setw(15) << "ID" << setw(20) << "Brand" << setw(20) << "Daily Rate" << setw(20) 
     << "Status" << endl;
 
     for (int i=0; i < vehicleCount; i++)
@@ -183,7 +183,7 @@ int main ()
                 if (index == -1) {
                     cout << "Vehicle not found." << endl;
                 } else {
-                    cout << setw(15) << "ID" << setw(15) << "Brand" << setw(16) << "Daily Rate" << setw(15) << "Status" << endl;
+                    cout << left << setw(15) << "ID" << setw(20) << "Brand" << setw(20) << "Daily Rate" << setw(20) << "Status" << endl;
                     vehicles[index]->displayVehicle();
                 }
                 break;

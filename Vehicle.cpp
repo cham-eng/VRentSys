@@ -26,7 +26,7 @@ Vehicle::Vehicle(int id, string b, double rate){
  // need to use the Vehicle:: for every function too
     void Vehicle::displayVehicle()
     {
-        cout << setw(15)  << vehicleID << setw(15) << brand << setw(15) << "$" << dailyRate << setw(15) << (available ? "Available" : "Rented") << endl;
+        cout << left << setw(15) << vehicleID << setw(20) << brand << setw(20) << "$" << dailyRate << setw(20) << (available ? "Available" : "Rented") << endl;
     }
 
     int Vehicle::getVehicleID()
